@@ -76,6 +76,29 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 .refcell img,.a4mini{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
 .a4mini{background:#f1f3f7;border:2px dashed #9aa6bd;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted)}
 .refcell figcaption{font-size:11px;margin-top:3px;color:var(--muted);line-height:1.3}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.galcell{padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.galcell img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:#eef1f6}
+.galcell span{display:block;font-size:12px;margin-top:3px;color:var(--muted);line-height:1.3}
+.gal .btn{grid-column:1/-1}.gal .sub{grid-column:1/-1;margin:0}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);color:#fff;display:flex;flex-direction:column;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.lightbox img{flex:1;min-height:0;width:100%;object-fit:contain}
+.lbtop b{display:block;font-size:16px}.lbtop span{font-size:13px;opacity:.8}
+.lightbox .btn{margin:0;flex:none}
+.htabs{display:flex;gap:6px;margin:0 0 12px}
+.htab{flex:1;padding:10px 6px;border:1px solid var(--line,#d5dbe6);border-radius:10px;background:#fff;font:inherit;font-weight:600;color:inherit;cursor:pointer}
+.htab.on{background:#14213d;color:#fff;border-color:#14213d}
+.hsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.hsum .hchip{flex-direction:column;align-items:center;padding:8px 4px}.hsum .hchip b{font-size:18px}
+.hday{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e3e7ee}
+.hdate{width:44px;flex:none;text-align:center;line-height:1.2}.hdate b{display:block;font-size:15px}.hdate span{font-size:12px;color:var(--muted)}
+.hcars{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.hchip{display:inline-flex;flex-direction:column;gap:1px;padding:5px 8px;border-radius:8px;font:inherit;font-size:12px;line-height:1.25;border:0;text-align:left;color:#1d2433;background:#eef1f6}
+button.hchip{cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.hchip b{font-weight:700}
+.hchip.done{background:#d9f2e1;color:#0f5c2e}.hchip.late{background:#ffe9d2;color:#8a4400}.hchip.absent{background:#fff3c4;color:#6b5200}
+.hchip.missing{background:#fbd5d1;color:#8f1d14}.hchip.closed{background:#e6e6e6;color:#4d4d4d}.hchip.wide{flex:1}
+.hnone{font-size:12px;color:var(--muted);padding:5px 0}
 .cam.land{background:#000;overflow:hidden}
 .vsrc{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 .stage{position:absolute;left:50%;top:50%;display:flex;background:#000;color:#fff;transform-origin:center}
@@ -120,13 +143,13 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 <script>
 'use strict';
 /* DÁN LINK WEB APP APPS SCRIPT VÀO ĐÂY */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxB_OW4I5efboUM1Q43Vo-NvLfG1Vp8EIm9phIam809B2GPMIge8U-WQSLRsxnQLBKb/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwlvUCb-onfEgmSWyQZ6vNps8GEMT166Qd3CXek6DfaPfkwTIoSilu5ZyhgCQrVgMqZIg/exec';
 
 /* Dữ liệu có sẵn để app hiện ngay, sau đó tự cập nhật ngầm từ Google. Không chứa mã PIN. */
 const SNAPSHOT_DEALERS = [["GL","Bắc","Long Biên","Tttm Tascomall, 7-9 nguyễn văn linh, việt hưng, hà nội"],["GL","Bắc","Phạm Văn Đồng","Số 138 Phạm Văn Đồng, Đông Ngạc, Hà Nội"],["GL","Bắc","Giải Phóng","807 Đ. Giải Phóng, Giáp Bát, Hoàng Mai, Hà Nội"],["GL","Bắc","Võ Chí Công","45 Đ. Võ Chí Công, Nghĩa Đô, Cầu Giấy, Hà Nội"],["GL","Bắc","Hà Đông","946 Đ. Quang Trung, Ba La, Hà Đông, Hà Nội"],["GL","Bắc","Hải Phòng","Lô 15A Lê Hồng Phong, Hải An, Hải Phòng"],["GL","Bắc","Hải Dương","32 đường An Định – Phường Thành Đông – TP. Hải Phòng"],["GL","Bắc","Thái Nguyên","Tổ 2, đường Cách mạng tháng tám, phường Gia Sàng, tỉnh Thái Nguyên"],["GL","Bắc","Hạ Long","Ô số 02 lô B, Đường 18A, Đối diện cổng Tuần Châu, TP. Hạ Long, Quảng Ninh"],["GL","Bắc","Hưng Yên","Phạm Bạch Hổ, P. Lam Sơn, Hưng Yên"],["GL","Bắc","Bắc Giang","TDP Giáp Sau, Phường Bắc Giang, Tỉnh Bắc Ninh"],["GL","Bắc","Bắc Ninh",""],["GL","Bắc","Lạng Sơn","Km 14 +500, Quốc lộ 1A, Khối 1, Phường Kỳ Lừa, Tỉnh Lạng Sơn, Việt Nam"],["GL","Bắc","Vĩnh Phúc","Đường Nguyễn Tất Thành, Định Trung, Vĩnh Yên, Vĩnh Phúc"],["GL","Bắc","Hòa Bình","TDP Ngọc, Đường Võ Chí Công, Phường Hòa Bình, Tỉnh Phú Thọ"],["GL","Bắc","Phú Thọ","Đường Nguyễn Tất Thành, Khu 3, Vân Phú, Phú Thọ"],["GL","Bắc","Hà Nam","Tổ 4 Đường Lý Thái Tổ, Phường Phù Vân, tỉnh Ninh Bình"],["GL","Bắc","Thái Bình","Lô 73-73, đường Kỳ Đồng kéo dài, khu đô thị Dragon City , phường Trần Hưng Đạo, tỉnh Hưng Yên"],["GL","Bắc","Nam Định","Km6, Đại Lộ Thiên Trường, Mỹ Lộc, Ninh Bình"],["GL","Bắc","Nghệ An","3A Nguyễn Trãi, phường Vinh Hưng, Nghệ An"],["GL","Bắc","Hà Tĩnh","808 Hà Huy Tập, xã Cẩm Bình, Hà Tĩnh"],["GL","Bắc","Thanh Hóa","62 Bùi Khắc Nhất, Hạc Thành, Thanh Hoá"],["GL","Trung","Đà Nẵng","286 Phạm Hùng, P. Hoà Xuân, Tp. Đà Nẵng"],["GL","Trung","Quảng Nam","475 Hùng Vương, P. Hương Trà, Tp. Đà Nẵng"],["GL","Trung","Quảng Ngãi","01 Võ Nguyên Giáp, P. Trương Quang Trọng, TP. Quảng Ngãi"],["GL","Trung","Quảng Bình","183-185 Phạm Văn Đồng, Phường Đồng Hới, Tỉnh Quảng Trị"],["GL","Trung","Quảng Trị",""],["GL","Trung","Huế",""],["GL","Trung","Bình Định","Khu C2, Khu QHDC, phía Đông, Điện Biên Phủ, Gia Lai, Việt Nam"],["GL","Trung","Nha Trang","68 Yersin, Nha Trang"],["GL","Trung","Gia Lai","Số 609 Lê Duẩn, An Phú, Gia Lai"],["GL","Trung","Đắk Lắk","569 Lê Duẩn, phường Eakao, Buôn Mê Thuột"],["GL","Nam","Võ Văn Kiệt","25 Võ Văn Kiệt, Phường Bình Phú, TP Hồ Chí Minh"],["GL","Nam","Phú Mỹ Hưng","54 Nguyễn Thị Thập, Phường Tân Thuận, HCM"],["GL","Nam","Chợ Lớn","8A Lý Thường Kiệt, Phường Chợ Lớn, TP.HCM"],["GL","Nam","Chế Lan Viên","69 Chế Lan Viên, Tây Thạnh, TPHCM"],["GL","Nam","Tân Phú","37 Chế Lan Viên, phường Tây Thạnh, TPHCM"],["GL","Nam","Nguyễn Văn Trỗi","74 Nguyễn Văn Trỗi, Phường Phú Nhuận, TP.HCM"],["GL","Nam","Gia Định","290 Phạm Văn Đồng, Phường Hạnh Thông, TP. HCM"],["GL","Nam","Đông Sài Gòn","36 Mai Chí Thọ, Phường Bình Trưng, TP. HCM"],["GL","Nam","Bình Dương","55/5 Kp Bình Giao, P. Thuận Giao, Tp. HCM"],["GL","Nam","Vũng Tàu","203 Nam Kỳ Khởi Nghĩa, Phường Vũng Tàu, TP. HCM"],["GL","Nam","Đắk Nông","1509 Nguyễn Tất Thành, Phường Nam Gia Nghĩa tỉnh Lâm Đồng"],["GL","Nam","Đà Lạt","Lô A5, Đường 3/4, Phường Xuân Hương - Đà Lạt, Lâm Đồng"],["GL","Nam","Bình Thuận","Tổ 2, Thôn Thắng Lợi, Phường Hàm Thắng, Tỉnh Lâm Đồng"],["GL","Nam","Bình Phước","DT 741, Tiến Hưng 1, Bình Phước, Đồng Nai"],["GL","Nam","Đồng Nai","521 XLHN, Khu phố 1, Biên Hòa, Đồng Nai"],["GL","Nam","Cần Thơ","2339-2340 Võ Nguyên Giáp, Cái Răng, Cần Thơ"],["GL","Nam","Vĩnh Long","166 Tân Xuân, Tân Ngãi, Vĩnh Long"],["GL","Nam","An Giang","10/18 Trần Hưng Đạo, P. Mỹ Thới, Tỉnh An Giang"],["GL","Nam","Cà Mau","Số 79 Nguyễn Tất Thành, Phường, Cà Mau"],["GL","Nam","Kiên Giang","F11 - 38 Đường 3/2, Phường Rạch Giá, An Giang"],["GL","Nam","Phú Quốc","Đường Tỉnh 975, Khu Phố Dương Tơ, Đặc Khu Phú Quốc, An Giang"],["GL","Nam","Long An","247A, QL1A, Phường Long An, Tỉnh Tây Ninh"],["GL","Nam","Tây Ninh","165a QL22B, Hiệp Hòa, Hoà Thành, Tây Ninh"],["LC","Bắc","Long Biên","Tttm Tascomall, 7-9 nguyễn văn linh, việt hưng, hà nội"],["LC","Bắc","Phạm Văn Đồng","Số 138 Phạm Văn Đồng, Đông Ngạc, Hà Nội"],["LC","Bắc","Hải Phòng","Lô 15A Lê Hồng Phong, Hải An, Hải Phòng"],["LC","Bắc","Hải Dương","32 đường An Định – Phường Thành Đông – TP. Hải Phòng"],["LC","Bắc","Thái Nguyên","Tổ 2, đường Cách mạng tháng tám, phường Gia Sàng, tỉnh Thái Nguyên"],["LC","Bắc","Hạ Long","Ô số 02 lô B, Đường 18A, Đối diện cổng Tuần Châu, TP. Hạ Long, Quảng Ninh"],["LC","Bắc","Bắc Giang","TDP Giáp Sau, Phường Bắc Giang, Tỉnh Bắc Ninh"],["LC","Bắc","Lạng Sơn","Km 14 +500, Quốc lộ 1A, Khối 1, Phường Kỳ Lừa, Tỉnh Lạng Sơn, Việt Nam"],["LC","Bắc","Vĩnh Phúc","Đường Nguyễn Tất Thành, Định Trung, Vĩnh Yên, Vĩnh Phúc"],["LC","Bắc","Phú Thọ","Đường Nguyễn Tất Thành, Khu 3, Vân Phú, Phú Thọ"],["LC","Bắc","Hà Nam","Tổ 4 Đường Lý Thái Tổ, Phường Phù Vân, tỉnh Ninh Bình"],["LC","Bắc","Thái Bình","Lô 73-73, đường Kỳ Đồng kéo dài, khu đô thị Dragon City , phường Trần Hưng Đạo, tỉnh Hưng Yên"],["LC","Bắc","Nam Định","Km6, Đại Lộ Thiên Trường, Mỹ Lộc, Ninh Bình"],["LC","Bắc","Nghệ An","3A Nguyễn Trãi, phường Vinh Hưng, Nghệ An"],["LC","Bắc","Hà Tĩnh","808 Hà Huy Tập, xã Cẩm Bình, Hà Tĩnh"],["LC","Bắc","Thanh Hóa","62 Bùi Khắc Nhất, Hạc Thành, Thanh Hoá"],["LC","Trung","Đà Nẵng","286 Phạm Hùng, P. Hoà Xuân, Tp. Đà Nẵng"],["LC","Trung","Quảng Nam","475 Hùng Vương, P. Hương Trà, Tp. Đà Nẵng"],["LC","Trung","Quảng Ngãi","01 Võ Nguyên Giáp, P. Trương Quang Trọng, TP. Quảng Ngãi"],["LC","Trung","Quảng Bình","183-185 Phạm Văn Đồng, Phường Đồng Hới, Tỉnh Quảng Trị"],["LC","Trung","Bình Định","Khu C2, Khu QHDC, phía Đông, Điện Biên Phủ, Gia Lai, Việt Nam"],["LC","Trung","Nha Trang","68 Yersin, Nha Trang"],["LC","Trung","Gia Lai","Số 609 Lê Duẩn, An Phú, Gia Lai"],["LC","Trung","Buôn Mê Thuật","569 Lê Duẩn, phường Eakao, Buôn Mê Thuột"],["LC","Nam","Võ Văn Kiệt","25 Võ Văn Kiệt, Phường Bình Phú, TP Hồ Chí Minh"],["LC","Nam","Tân Cảng","220 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, TP. HCM"],["LC","Nam","Đông Sài Gòn","36 Mai Chí Thọ, Phường Bình Trưng, TP. HCM"],["LC","Nam","Nguyễn Văn Trỗi","74 Nguyễn Văn Trỗi, Phường Phú Nhuận, TP.HCM"],["LC","Nam","Gia Định","290 Phạm Văn Đồng, Phường Hạnh Thông, TP. HCM"],["LC","Nam","Bình Dương","55/5 Kp Bình Giao, P. Thuận Giao, Tp. HCM"],["LC","Nam","Vũng Tàu","203 Nam Kỳ Khởi Nghĩa, Phường Vũng Tàu, TP. HCM"],["LC","Nam","Đồng Nai","521 XLHN, Khu phố 1, Biên Hòa, Đồng Nai"],["LC","Nam","Tân Phú","37 Chế Lan Viên, phường Tây Thạnh, TPHCM"],["LC","Nam","Cần Thơ","2339-2340 Võ Nguyên Giáp, Cái Răng, Cần Thơ"],["LC","Nam","Đà Lạt","Lô A5, Đường 3/4, Phường Xuân Hương - Đà Lạt, Lâm Đồng"],["LC","Nam","Bình Thuận","Tổ 2, Thôn Thắng Lợi, Phường Hàm Thắng, Tỉnh Lâm Đồng"],["LC","Nam","Bình Phước","DT 741, Tiến Hưng 1, Bình Phước, Đồng Nai"],["LC","Nam","Vĩnh Long","166 Tân Xuân, Tân Ngãi, Vĩnh Long"],["LC","Nam","Phú Quốc","Đường Tỉnh 975, Khu Phố Dương Tơ, Đặc Khu Phú Quốc, An Giang"],["LC","Nam","Long An","247A, QL1A, Phường Long An, Tỉnh Tây Ninh"],["LC","Nam","Tây Ninh","165a QL22B, Hiệp Hòa, Hoà Thành, Tây Ninh"]];
 const SNAPSHOT = {
   version:2, minReason:10, deadline:{hour:9,minute:30},
-  brands:{GL:{name:'Geely',models:['Coolray','EX2','EX5','Monjaro','Okavango']},LC:{name:'Lynk & Co',models:['LC 02','LC 03','LC 06','LC 08']}},
+  brands:{GL:{name:'Geely',models:['Coolray','EX2','EX5','EX5 - EMI','Monjaro','Okavango']},LC:{name:'Lynk & Co',models:['LC 02','LC 03','LC 06','LC 08']}},
   positions:[{"id":"1_NgoaiThat_Truoc","land":true,"label":"Ảnh 1 · Ngoại thất trước","hint":"Chéo 45° phía trước. Toàn cảnh xe, thấy rõ độ bóng sạch và biển số trước."},{"id":"2_NgoaiThat_Sau","land":true,"label":"Ảnh 2 · Ngoại thất sau","hint":"Chéo 45° phía sau. Toàn cảnh xe, thấy rõ độ bóng sạch và biển số sau."},{"id":"3_KhoangLai","land":true,"label":"Ảnh 3 · Khoang lái","hint":"Góc rộng khoang lái. Thấy rõ mặt ghế, sàn xe và bảng điều khiển trung tâm."},{"id":"4_KhoangLai_Ngang","land":true,"label":"Ảnh 4 · Khoang lái ngang","hint":"Mở cửa bên lái, chụp ngang từ bên hông xe vào khoang lái. Thấy rõ ghế trước, sàn xe và thảm sàn."},{"id":"5_Taplo","land":true,"label":"Ảnh 5 · Taplo","hint":"Cận cảnh taplo bật sáng. Đọc rõ mức xăng/pin, số ODO, không có đèn báo lỗi. Vô lăng không che màn hình."},{"id":"6_Checksheet","label":"Ảnh 6 · Checksheet","hint":"Checksheet đã đánh dấu đủ, có chữ ký Người lập phiếu và DP (hoặc người được DP uỷ quyền, ghi rõ họ tên, chức danh)."}],
   dealers:SNAPSHOT_DEALERS.map(r=>({id:r[0]+'|'+r[2],brand:r[0],region:r[1],name:r[2],address:r[3]}))
 };
@@ -359,6 +382,7 @@ function pillFor(m){
 }
 function anyReported(){ return brandModels().some(m=>['done','late','absent'].includes(carState(m).state)||jobFor(m)); }
 function isClosedToday(){ return brandModels().some(m=>carState(m).state==='closed'); }
+function sendingCount(){ return S.session?Q.all().filter(j=>!j.failed&&j.dealerId===S.session.id).length:0; }
 function carsBody(){
   const failed=Q.all().filter(j=>j.failed&&j.dealerId===S.session.id);
   const head=isClosedToday()
@@ -368,15 +392,18 @@ function carsBody(){
       : '<div class="note">Hạn báo cáo: trước '+esc(deadlineText())+'. Mỗi xe: '+photoCount()+' ảnh Timemark và 1 ảnh Checksheet có chữ ký DP.</div>';
   return head
     +failed.map(j=>'<div class="note bad">'+esc(j.model)+': '+esc(j.failed)+'</div>').join('')
+    +(sendingCount()?'<div class="note">Đang gửi '+sendingCount()+' xe. Giữ app mở đến khi hiện "Đã gửi xong" (vẫn báo cáo xe khác được). Giờ báo cáo tính theo lúc chụp, gửi chậm không bị tính trễ.</div>':'')
     +'<h2>Chọn xe để báo cáo</h2><p class="sub">Đại lý không có dòng xe nào thì bỏ qua dòng xe đó.</p>'
     +brandModels().map(m=>{ const p=pillFor(m); return '<button class="row" data-m="'+esc(m)+'"><span>'+esc(m)+(S.plates[m]?'<small>'+esc(S.plates[m])+'</small>':'')+'</span><span class="pill '+p[0]+'">'+esc(p[1])+'</span></button>'; }).join('')
     +'<button class="btn alt" id="reload">Tải lại trạng thái</button>'
+    +'<button class="btn alt" id="history">Lịch sử báo cáo</button>'
     +(!anyReported()&&!isClosedToday()?'<button class="btn alt" id="closed">Hôm nay showroom nghỉ</button>':'')
     +'<button class="btn alt" id="guide">Xem tiêu chuẩn và quy trình</button><button class="link" id="switch">Đổi đại lý</button>';
 }
 function bindCars(){
   $app.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>viewCar(el.dataset.m));
   on('reload',()=>viewCars(true));
+  on('history',()=>viewHistory());
   on('closed',viewClosed);
   on('guide',viewGuide);
   on('switch',()=>{ store.del('session'); S.session=null; S.cars={}; S.plates={}; viewBrand(); });
@@ -409,16 +436,22 @@ function readPlate(m){
 }
 function viewCar(m){
   S.screen='car'; S.model=m;
-  const job=jobFor(m), c=carState(m);
+  let job=jobFor(m); const c=carState(m), locked=isLateNow();
+  // Sau hạn, xe đã báo cáo bị khoá: bỏ lượt chụp lại bị máy chủ từ chối, chỉ còn xem ảnh.
+  if(job&&job.failed&&locked&&(c.state==='done'||c.state==='late')){ Q.del(job.id); job=null; }
   let body='<h2>'+esc(m)+'</h2>';
-  const cancelBtn='<button class="btn danger" id="cancel">Chọn nhầm đại lý? Huỷ báo cáo xe này</button>';
+  const cancelBtn=locked?'':'<button class="btn danger" id="cancel">Chọn nhầm đại lý? Huỷ báo cáo xe này</button>';
+  const lockNote='<div class="note">Đã qua '+esc(deadlineText())+', báo cáo của xe này đã khoá. Bạn chỉ xem lại được ảnh đã gửi.</div>';
+  let gallery=false;
   if(job&&!job.failed){ body+='<div class="note">Đang gửi báo cáo của xe này. Bạn có thể báo cáo xe khác trong lúc chờ.</div><button class="btn alt" id="back">Quay lại</button>'; }
   else if(job&&job.failed){ body+='<div class="note bad">'+esc(job.failed)+'</div>'+plateField(m)+'<div id="err"></div><button class="btn" id="shoot">Chụp lại '+photoCount()+' ảnh và Checksheet</button><button class="btn alt" id="back">Quay lại</button>'; }
   else if(c.state==='closed'){ body+='<div class="note">Hôm nay showroom đã báo nghỉ, không phải báo cáo xe này.</div><button class="btn alt" id="back">Quay lại</button>'; }
-  else if(c.state==='done'||c.state==='late'){ body+='<div class="note '+(c.state==='late'?'warn':'good')+'">Đã báo cáo: '+esc(c.text)+'</div><p class="sub">Khắc phục xong hạng mục Không đạt thì chụp lại bộ ảnh mới. Chụp lại không làm thay đổi giờ báo cáo đầu tiên.</p>'+plateField(m)+'<div id="err"></div><button class="btn alt" id="shoot">Chụp lại / bổ sung ảnh</button>'+cancelBtn+'<button class="btn alt" id="back">Quay lại</button>'; }
-  else if(c.state==='absent'){ body+='<div class="note warn">'+esc(c.text)+'</div>'+plateField(m)+'<div id="err"></div><button class="btn" id="shoot">Xe đã về, chụp '+photoCount()+' ảnh và Checksheet</button>'+cancelBtn+'<button class="btn alt" id="back">Quay lại</button>'; }
+  else if((c.state==='done'||c.state==='late')&&locked){ gallery=true; body+='<div class="note '+(c.state==='late'?'warn':'good')+'">Đã báo cáo: '+esc(c.text)+'</div>'+lockNote+galleryHtml()+'<button class="btn alt" id="back">Quay lại</button>'; }
+  else if(c.state==='done'||c.state==='late'){ gallery=true; body+='<div class="note '+(c.state==='late'?'warn':'good')+'">Đã báo cáo: '+esc(c.text)+'</div>'+galleryHtml()+'<p class="sub">Trước '+esc(deadlineText())+' vẫn chụp lại được, sau '+esc(deadlineText())+' báo cáo tự khoá. Khắc phục xong hạng mục Không đạt thì chụp lại bộ ảnh mới. Chụp lại không làm thay đổi giờ báo cáo đầu tiên.</p>'+plateField(m)+'<div id="err"></div><button class="btn alt" id="shoot">Chụp lại / bổ sung ảnh</button>'+cancelBtn+'<button class="btn alt" id="back">Quay lại</button>'; }
+  else if(c.state==='absent'){ gallery=true; body+='<div class="note warn">'+esc(c.text)+'</div>'+galleryHtml()+plateField(m)+'<div id="err"></div><button class="btn" id="shoot">Xe đã về, chụp '+photoCount()+' ảnh và Checksheet</button>'+cancelBtn+'<button class="btn alt" id="back">Quay lại</button>'; }
   else { body+=standardsHtml()+shotsHtml()+plateField(m)+'<div id="err"></div><button class="btn" id="shoot">Đã kiểm tra xong, bắt đầu chụp</button><button class="btn alt" id="absent">Xe vắng mặt hôm nay</button><button class="btn alt" id="back">Quay lại</button>'; }
   shell(fullName(),'Bước 2: '+m,body);
+  if(gallery) loadGallery(m,'');
   on('back',()=>viewCars(false));
   on('shoot',async()=>{
     const plate=readPlate(m);
@@ -428,6 +461,83 @@ function viewCar(m){
   });
   on('absent',()=>viewAbsent(m));
   on('cancel',()=>viewCancel(m));
+}
+
+/* ---------- Xem lại ảnh đã gửi hôm nay (chỉ xem) ---------- */
+function galleryHtml(title){ return '<div class="card"><h3>'+esc(title||'Ảnh đã gửi hôm nay')+'</h3><div id="gal" class="gal"><p class="sub">Đang tải ảnh…</p></div></div>'; }
+async function loadGallery(m,date){
+  const key=m+(date?'|'+date:'');
+  const box=()=>(S.screen==='car'||S.screen==='histcar')&&S.model===m&&S.galDate===(date||'')?document.getElementById('gal'):null;
+  S.galDate=date||'';
+  let photos=S.gal&&S.gal[key];
+  if(!photos){
+    const r=await postRetry(Object.assign({action:'photos',dealerId:S.session.id,pin:S.session.pin,model:m},date?{date}:{}),2);
+    if(!box()) return;
+    if(!r.ok){ box().innerHTML='<p class="sub">Chưa tải được ảnh. '+esc(r.error||'')+'</p><button class="btn alt" id="galretry">Tải lại ảnh</button>'; on('galretry',()=>{ box().innerHTML='<p class="sub">Đang tải ảnh…</p>'; loadGallery(m,date); }); return; }
+    photos=r.photos; S.gal=S.gal||{}; S.gal[key]=photos;
+  }
+  const el=box(); if(!el) return;
+  if(!photos.length){ el.innerHTML='<p class="sub">Không có ảnh của xe này trong ngày '+(date?esc(dmy(date)):'hôm nay')+'.</p>'; return; }
+  el.innerHTML=photos.map((p,i)=>'<button class="galcell" data-i="'+i+'"><img alt="'+esc(p.label)+'" src="data:image/jpeg;base64,'+p.image+'"><span>'+esc(p.label.replace(/^Ảnh (\d) · /,'$1. '))+(p.time?' · '+esc(p.time):'')+'</span></button>').join('');
+  el.querySelectorAll('.galcell').forEach(b=>b.onclick=()=>openPhoto(photos[+b.dataset.i]));
+}
+function openPhoto(p){
+  const d=document.createElement('div'); d.className='lightbox'; d.setAttribute('role','dialog');
+  d.innerHTML='<div class="lbtop"><b>'+esc(p.label)+'</b>'+(p.time?'<span>Chụp lúc '+esc(p.time)+'</span>':'')+'</div><img alt="'+esc(p.label)+'" src="data:image/jpeg;base64,'+p.image+'"><button class="btn" id="lbclose">Đóng</button>';
+  document.body.appendChild(d); d.querySelector('#lbclose').onclick=()=>d.remove();
+}
+
+/* ---------- Lịch sử báo cáo: tháng này và tháng trước (chỉ xem) ---------- */
+const WD=['CN','T2','T3','T4','T5','T6','T7'];
+function dmy(d){ return d.slice(8)+'/'+d.slice(5,7); }
+function wday(d){ return WD[new Date(d+'T12:00:00+07:00').getUTCDay()]; }
+const HS={done:['done','✓'],late:['late','Trễ'],absent:['absent','Vắng'],missing:['missing','Thiếu'],closed:['closed','Nghỉ']};
+function histChip(m,c){
+  const k=HS[c.state]||['',''], t=(c.text.match(/\d{2}:\d{2}/)||[''])[0];
+  const label=c.state==='done'?'✓ '+t:c.state==='late'?'Trễ '+t:k[1];
+  const open=c.state==='done'||c.state==='late'||c.state==='absent';
+  return '<'+(open?'button':'span')+' class="hchip '+k[0]+'"'+(open?' data-hm="'+esc(m)+'"':'')+' title="'+esc(c.text)+'"><b>'+esc(m)+'</b><span>'+esc(label)+'</span></'+(open?'button':'span')+'>';
+}
+async function viewHistory(month){
+  S.screen='history'; S.hist=S.hist||{};
+  const draw=h=>{
+    if(S.screen!=='history') return;
+    const tabs=h?h.months.map(mo=>'<button class="htab'+(mo===h.month?' on':'')+'" data-mo="'+mo+'">Tháng '+Number(mo.slice(5))+'/'+mo.slice(0,4)+'</button>').join(''):'';
+    let body='<div class="htabs">'+tabs+'</div>';
+    if(!h) body+='<p class="sub">Đang tải lịch sử…</p>';
+    else{
+      const n={done:0,late:0,absent:0,missing:0,closed:0};
+      h.days.forEach(d=>{ const cl=Object.values(d.cars).some(c=>c.state==='closed'); if(cl){ n.closed++; return; } Object.values(d.cars).forEach(c=>{ if(n[c.state]!==undefined) n[c.state]++; }); });
+      body+='<div class="hsum"><span class="hchip done"><b>'+n.done+'</b><span>Đúng hạn</span></span><span class="hchip late"><b>'+n.late+'</b><span>Trễ</span></span><span class="hchip absent"><b>'+n.absent+'</b><span>Vắng</span></span><span class="hchip missing"><b>'+n.missing+'</b><span>Thiếu</span></span>'+(n.closed?'<span class="hchip closed"><b>'+n.closed+'</b><span>Ngày nghỉ</span></span>':'')+'</div>'
+        +'<p class="sub">Số lượt xe theo trạng thái. Bấm vào xe có ✓, Trễ hoặc Vắng để xem lại ảnh ngày đó.</p>';
+      body+=h.days.map(d=>{
+        const ms=Object.keys(d.cars);
+        const cl=ms.find(m=>d.cars[m].state==='closed');
+        const inner=cl?'<span class="hchip closed wide"><b>Showroom nghỉ</b><span>'+esc(d.cars[cl].text.replace(/^Nghỉ:\s*/,''))+'</span></span>'
+          :ms.length?h.models.filter(m=>d.cars[m]).map(m=>histChip(m,d.cars[m])).join(''):'<span class="hnone">'+(d.date===todayKey()?'Hôm nay chưa có báo cáo':'Không có dữ liệu')+'</span>';
+        return '<div class="hday" data-d="'+d.date+'"><div class="hdate"><b>'+dmy(d.date)+'</b><span>'+wday(d.date)+'</span></div><div class="hcars">'+inner+'</div></div>';
+      }).join('')||'<p class="sub">'+(h.start&&h.start>todayKey()?'Lịch sử được ghi nhận từ ngày '+esc(dmy(h.start))+'/'+esc(h.start.slice(0,4))+'.':'Tháng này chưa có dữ liệu.')+'</p>';
+    }
+    body+='<button class="btn alt" id="back">Quay lại</button>';
+    shell(fullName(),'Lịch sử báo cáo',body);
+    on('back',()=>viewCars(false));
+    $app.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>viewHistory(b.dataset.mo));
+    $app.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{ const day=b.closest('.hday').dataset.d; viewHistoryCar(b.dataset.hm,day,(h.days.find(x=>x.date===day).cars[b.dataset.hm]||{}).text||''); });
+  };
+  const key=month||'now', hit=S.hist[key];
+  if(hit&&Date.now()-hit.at<120000){ draw(hit.h); return; }
+  draw(null);
+  const r=await postRetry(Object.assign({action:'history',dealerId:S.session.id,pin:S.session.pin},month?{month}:{}),2);
+  if(S.screen!=='history') return;
+  if(!r.ok){ shell(fullName(),'Lịch sử báo cáo','<div class="note bad">Chưa tải được lịch sử. '+esc(r.error||'')+'</div><button class="btn" id="again">Thử lại</button><button class="btn alt" id="back">Quay lại</button>'); on('again',()=>viewHistory(month)); on('back',()=>viewCars(false)); return; }
+  S.hist[key]={at:Date.now(),h:r}; S.hist[r.month]=S.hist[key];
+  draw(r);
+}
+function viewHistoryCar(m,date,text){
+  S.screen='histcar'; S.model=m;
+  shell(fullName(),'Lịch sử: '+m+' · '+wday(date)+' '+dmy(date),'<h2>'+esc(m)+' · '+dmy(date)+'</h2><div class="note">'+esc(text)+'</div>'+galleryHtml('Ảnh đã gửi ngày '+dmy(date))+'<button class="btn alt" id="back">Quay lại lịch sử</button>');
+  loadGallery(m,date);
+  on('back',()=>viewHistory(date.slice(0,7)));
 }
 
 /* ---------- Xe vắng: ghi lý do và chụp Checksheet ---------- */
@@ -483,7 +593,7 @@ function getGps(){
   try{ navigator.geolocation.getCurrentPosition(p=>{ S.gps=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5)+' ±'+Math.round(p.coords.accuracy)+'m'; },()=>{},{enableHighAccuracy:true,timeout:10000,maximumAge:120000}); }catch(e){}
 }
 function startCapture(m,kind,reason,plate){
-  S.model=m; S.kind=kind; S.reason=reason; S.plate=plate;
+  S.model=m; S.kind=kind; S.reason=reason; S.plate=plate; if(S.gal) delete S.gal[m];
   const cs=positions().find(p=>p.id===CHECKSHEET_POS);
   S.capPos=kind==='absent'?[{id:cs.id,label:'Checksheet xe vắng',hint:'Checksheet ghi rõ lý do xe vắng mặt, có chữ ký DP (hoặc người được uỷ quyền).'}]:positions();
   S.shots=S.capPos.map(()=>null); S.stepIdx=0; S.retakeOnly=false;
